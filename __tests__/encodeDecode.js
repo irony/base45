@@ -1,5 +1,5 @@
 import { describe, test } from 'node:test'
-import { encode, decode } from '../lib/base45.js'
+import * as base45 from '../lib/base45.js'
 
 const cases = [
   ['Hello!!', '%69 VD92EX0'],
@@ -13,19 +13,22 @@ const cases = [
   ]
 ]
 
+const textEncoder = new TextEncoder()
+const textDecoder = new TextDecoder()
+
 describe('decoding', () => {
   test('all test cases', (t) => {
     cases.forEach(([expected, encoded]) => {
-      const result = decode(encoded).toString('utf-8')
-      t.assert.equal(result, expected)
+      const result = base45.decode(encoded)
+      t.assert.strictEqual(textDecoder.decode(result), expected)
     })
   })
 
   test('first encode and then decode the test cases', (t) => {
     cases.forEach(([text]) => {
-      const encoded = encode(text)
-      const result = decode(encoded).toString('utf-8')
-      t.assert.equal(result, text)
+      const encoded = base45.encode(textEncoder.encode(text))
+      const result = base45.decode(encoded)
+      t.assert.strictEqual(textDecoder.decode(result), text)
     })
   })
 })
@@ -33,8 +36,8 @@ describe('decoding', () => {
 describe('encoding', () => {
   test('all test cases', (t) => {
     cases.forEach(([text, encoded]) => {
-      const result = encode(text)
-      t.assert.equal(result, encoded)
+      const result = base45.encode(textEncoder.encode(text))
+      t.assert.strictEqual(result, encoded)
     })
   })
 })
