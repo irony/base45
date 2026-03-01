@@ -1,1 +1,1 @@
-module.exports = require('./lib/base45')
+export * from './lib/base45.js'

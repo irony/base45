@@ -1,5 +1,5 @@
-const {describe, test} = require('node:test')
-const {encode, decode} = require('../lib/base45')
+import { describe, test } from 'node:test'
+import { encode, decode } from '../lib/base45.js'
 
 const cases = [
   ['Hello!!', '%69 VD92EX0'],
