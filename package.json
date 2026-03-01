@@ -6,7 +6,10 @@
     "url": "https://github.com/irony/base45"
   },
   "type": "module",
-  "main": "index.js",
+  "exports": {
+    "import": "./index.js",
+    "module-sync": "./index.js"
+  },
   "scripts": {
     "test": "node --test __tests__/*",
     "dev": "node --test __tests__/* --watch"
