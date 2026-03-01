@@ -1,5 +1,6 @@
-/* eslint-disable no-undef */
-const { encode, decode } = require('../lib/base45')
+const {describe, test} = require('node:test')
+const {encode, decode} = require('../lib/base45')
+
 const cases = [
   ['Hello!!', '%69 VD92EX0'],
   ['AB', 'BB8'],
@@ -13,27 +14,27 @@ const cases = [
 ]
 
 describe('decoding', () => {
-  test('all test cases', () => {
+  test('all test cases', (t) => {
     cases.forEach(([expected, encoded]) => {
       const result = decode(encoded).toString('utf-8')
-      expect(result).toEqual(expected)
+      t.assert.equal(result, expected)
     })
   })
 
-  test('first encode and then decode the test cases', () => {
+  test('first encode and then decode the test cases', (t) => {
     cases.forEach(([text]) => {
       const encoded = encode(text)
       const result = decode(encoded).toString('utf-8')
-      expect(result).toEqual(text)
+      t.assert.equal(result, text)
     })
   })
 })
 
 describe('encoding', () => {
-  test('all test cases', () => {
+  test('all test cases', (t) => {
     cases.forEach(([text, encoded]) => {
       const result = encode(text)
-      expect(result).toEqual(encoded)
+      t.assert.equal(result, encoded)
     })
   })
 })
