@@ -5,20 +5,23 @@
   "repository": {
     "url": "https://github.com/irony/base45"
   },
-  "main": "index.js",
+  "type": "module",
+  "exports": {
+    "import": "./index.js",
+    "module-sync": "./index.js"
+  },
   "scripts": {
-    "test": "jest __tests__",
-    "dev": "jest __tests__ --watch"
+    "test": "node --test __tests__/*",
+    "dev": "node --test __tests__/* --watch"
   },
   "author": "Christian Landgren",
   "license": "MIT",
-  "dependencies": {},
   "devDependencies": {
-    "eslint": "^7.22.0",
-    "eslint-config-standard": "^16.0.2",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^4.3.1",
-    "jest": "^26.6.3"
-  }
+    "eslint": "^9.0.0",
+    "neostandard": "^0.13.0"
+  },
+  "files": [
+    "lib",
+    "index.js"
+  ]
 }
